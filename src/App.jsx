@@ -10,7 +10,7 @@ const photos = {
   garden: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85",
   sport: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1000&q=85",
   cooking: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
-  dance: "https://images.unsplash.com/photo-1504609813442-1044c1e0f4b1?auto=format&fit=crop&w=1000&q=85",
+  dance: "https://static.wixstatic.com/media/1a6058_672ddd8038304461a1df320727e10d76~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/1a6058_672ddd8038304461a1df320727e10d76~mv2.jpg",
   comedy: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=1000&q=85",
   cinema: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=85",
   lounge: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
@@ -169,7 +169,7 @@ export default function App() {
       </section>
 
       <section className="pc-experiences pc-section" id="experiences">
-        <div className="pc-section-heading"><div><span className="pc-eyebrow">SEVEN SIGNATURE EXPERIENCE COLLECTIONS</span><h2>Find your kind of <em>extraordinary.</em></h2></div><p>From club sports and gourmet socials to dance, cinema and countryside escapes, every experience is thoughtfully selected to be enjoyed together.</p></div>
+        <div className="pc-section-heading"><div><span className="pc-eyebrow">SIX SIGNATURE EXPERIENCE COLLECTIONS</span><h2>Find your kind of <em>extraordinary.</em></h2></div><p>From club sports and gourmet socials to dance, cinema and countryside escapes, every experience is thoughtfully selected to be enjoyed together.</p></div>
         <div className="pc-experience-grid">{experiences.map((item, i) => <article className={`pc-experience-card ${activeExperience === i ? "is-open" : ""}`} key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span><div className="pc-experience-reveal"><span className="pc-eyebrow">A CLOSER LOOK</span><p>{item.detail}</p><span className="pc-reveal-signoff">THOUGHTFULLY CURATED FOR MEMBERS</span></div></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><button type="button" className="pc-experience-toggle" aria-expanded={activeExperience === i} onClick={() => setActiveExperience(activeExperience === i ? -1 : i)}>{activeExperience === i ? "Close details" : "Discover more"} <ArrowUpRight size={17}/></button></div></article>)}</div>
       </section>
 
