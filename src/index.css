@@ -195,3 +195,9 @@
  .pc-experience-card.is-open .pc-experience-reveal,.pc-experience-card:focus-within .pc-experience-reveal{transform:translateY(0)}
 }
 @media(prefers-reduced-motion:reduce){.pc-experience-reveal,.pc-experience-image>img{transition:none}}
+
+
+/* Slightly larger header navigation for improved readability */
+@media(min-width:1181px){.pc-nav,.pc-nav a{font-size:13px}}
+@media(max-width:1180px) and (min-width:761px){.pc-nav,.pc-nav a{font-size:10px}}
+@media(max-width:760px){.pc-nav a{font-size:14px}}
