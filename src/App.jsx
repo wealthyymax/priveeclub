@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, Menu, X, Crown, Sparkles, MapPin, CalendarDays, Users, Heart, ShieldCheck, Star, ChevronDown, Instagram, Mail, Phone, CheckCircle2, Compass, Wine, Music2, Plane, Flower2, Ticket, ArrowUpRight } from "lucide-react";
 
 const photos = {
@@ -55,9 +55,53 @@ function JoinModal({ onClose }) {
   </div>;
 }
 
+
+function BookingModal({ onClose }) {
+  const [email,setEmail]=useState("");
+  const [code,setCode]=useState("");
+  const [stage,setStage]=useState("email");
+  const [member,setMember]=useState(null);
+  const [events,setEvents]=useState([]);
+  const [bookings,setBookings]=useState([]);
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState("");
+  const [seats,setSeats]=useState({});
+  const [tab,setTab]=useState("events");
+  const api=async(path,options={})=>{const res=await fetch("/api"+path,{credentials:"include",headers:{"content-type":"application/json",...(options.headers||{})},...options});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"Please try again.");return data;};
+  const refresh=async()=>{try{const [me,ev,bk]=await Promise.all([api("/auth/me"),api("/events"),api("/bookings/mine")]);setMember(me.member);setEvents(ev.events||[]);setBookings(bk.bookings||[]);setStage("member");}catch{setMember(null);}};
+  useEffect(()=>{refresh();},[]);
+  const requestCode=async e=>{e.preventDefault();setBusy(true);setMessage("");try{const r=await api("/auth/request-otp",{method:"POST",body:JSON.stringify({email})});setStage("code");setMessage(r.message);}catch(e){setMessage(e.message);}finally{setBusy(false);}};
+  const verifyCode=async e=>{e.preventDefault();setBusy(true);setMessage("");try{await api("/auth/verify-otp",{method:"POST",body:JSON.stringify({email,code})});await refresh();}catch(e){setMessage(e.message);}finally{setBusy(false);}};
+  const logout=async()=>{await api("/auth/logout",{method:"POST",body:"{}"});setMember(null);setStage("email");setMessage("You have signed out.");};
+  const book=async event=>{setBusy(true);setMessage("");try{
+    const qty=Number(seats[event.id]||1);
+    const order=await api("/bookings/create",{method:"POST",body:JSON.stringify({event_id:event.id,seats:qty})});
+    if(!window.Razorpay){await new Promise((resolve,reject)=>{const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=resolve;sc.onerror=reject;document.body.appendChild(sc);});}
+    const checkout=new window.Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:"PriveeClub",description:order.event_title,order_id:order.order_id,prefill:{email:order.member_email},theme:{color:"#b99a60"},handler:async response=>{try{await api("/bookings/verify",{method:"POST",body:JSON.stringify({...response,booking_id:order.booking_id})});setMessage("Your place is confirmed. A booking record is available under My bookings.");const [ev,bk]=await Promise.all([api("/events"),api("/bookings/mine")]);setEvents(ev.events||[]);setBookings(bk.bookings||[]);setTab("bookings");}catch(e){setMessage(e.message);}}});
+    checkout.on("payment.failed",()=>setMessage("Payment was not completed. Your booking remains unconfirmed; please try again."));
+    checkout.open();
+  }catch(e){setMessage(e.message);}finally{setBusy(false);}};
+  const money=paise=>"₹"+(Number(paise||0)/100).toLocaleString("en-IN",{maximumFractionDigits:0});
+  return <div className="pc-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <div className="pc-modal pc-booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+      <button className="pc-modal-close" onClick={onClose} aria-label="Close"><X size={20}/></button>
+      <span className="pc-eyebrow">THE PRIVEE MEMBERS' AREA</span>
+      <h2 id="booking-title">{member?"Welcome to the club.":"Member access."}</h2>
+      {!member && stage==="email" && <><p className="pc-muted">Sign in with the email address registered with your approved PriveeClub membership. We will send you a one-time code.</p><form className="pc-form" onSubmit={requestCode}><label>Member email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><button className="pc-button pc-button-dark pc-button-full" disabled={busy}>{busy?"Sending…":"Send sign-in code"} <ArrowRight size={16}/></button></form></>}
+      {!member && stage==="code" && <form className="pc-form" onSubmit={verifyCode}><p className="pc-muted">Enter the six-digit code sent to {email}.</p><label>One-time code<input inputMode="numeric" maxLength="6" required value={code} onChange={e=>setCode(e.target.value)} placeholder="000000"/></label><button className="pc-button pc-button-dark pc-button-full" disabled={busy}>{busy?"Verifying…":"Verify and continue"}</button><button type="button" className="pc-text-link" onClick={()=>{setStage("email");setMessage("");}}>Use a different email</button></form>}
+      {member && <><div className="pc-member-bar"><span>Signed in as <strong>{member.name||member.email}</strong></span><button className="pc-text-link" onClick={logout}>Sign out</button></div><div className="pc-member-tabs"><button className={tab==="events"?"active":""} onClick={()=>setTab("events")}>Available events</button><button className={tab==="bookings"?"active":""} onClick={()=>setTab("bookings")}>My bookings</button></div>
+      {tab==="events" && <div className="pc-member-events">{events.length===0?<p className="pc-muted">There are no confirmed events open for booking at the moment. Please check again soon.</p>:events.map(ev=><article className="pc-member-event" key={ev.id}><div><span className="pc-eyebrow">{new Date(ev.event_date).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})}</span><h3>{ev.title}</h3><p>{ev.venue}, {ev.city} · {ev.seats_left} places remaining</p><strong>{money(ev.member_price_paise)} <small>per member</small></strong></div><div className="pc-member-book-actions"><label>Places<select value={seats[ev.id]||1} onChange={e=>setSeats({...seats,[ev.id]:e.target.value})}>{[1,2,3,4].filter(n=>n<=ev.seats_left).map(n=><option key={n} value={n}>{n}</option>)}</select></label><button className="pc-button pc-button-gold" disabled={busy||ev.seats_left<1} onClick={()=>book(ev)}>Book & pay <ArrowRight size={15}/></button></div></article>)}</div>}
+      {tab==="bookings" && <div className="pc-member-events">{bookings.length===0?<p className="pc-muted">You have no bookings yet.</p>:bookings.map(b=><article className="pc-member-event" key={b.id}><div><span className="pc-eyebrow">{b.status.toUpperCase()}</span><h3>{b.title}</h3><p>{b.venue}, {b.city} · {b.seats} place(s)</p><strong>{money(b.amount_paise)}</strong></div><span className={b.status==="confirmed"?"pc-booking-confirmed":"pc-booking-pending"}>{b.status==="confirmed"?"Confirmed":"Pending"}</span></article>)}</div>}
+      </>}
+      {message&&<p className="pc-booking-message" role="status">{message}</p>}
+      <p className="pc-form-note">Member access is restricted to email addresses approved by the PriveeClub membership team. Payments are processed securely by Razorpay in INR.</p>
+    </div>
+  </div>;
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [joinOpen, setJoinOpen] = useState(false);
+  const [joinOpen, setJoinOpen] = useState(false);\n  const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
   const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["Companionship", "#companionship"]];
   const faqs = [
@@ -72,7 +116,7 @@ export default function App() {
     <header className="pc-header">
       <div className="pc-header-inner"><Brand/>
         <nav className={menuOpen ? "pc-nav open" : "pc-nav"}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a></nav>
-        <div className="pc-header-actions"><button className="pc-text-link" onClick={() => setJoinOpen(true)}>Member access <ArrowUpRight size={14}/></button><button className="pc-button pc-button-dark pc-header-cta" onClick={() => setJoinOpen(true)}>Enquire about membership <ArrowRight size={15}/></button></div>
+        <div className="pc-header-actions"><button className="pc-text-link" onClick={() => setBookingOpen(true)}>Member access <ArrowUpRight size={14}/></button><button className="pc-button pc-button-dark pc-header-cta" onClick={() => setJoinOpen(true)}>Enquire about membership <ArrowRight size={15}/></button></div>
         <button className="pc-menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </div>
     </header>
@@ -125,6 +169,6 @@ export default function App() {
     </main>
 
     <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
-    {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}
+    {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
