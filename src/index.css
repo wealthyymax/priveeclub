@@ -245,3 +245,20 @@
   .pc-experience-card.is-open .pc-experience-reveal,
   .pc-experience-card:focus-within .pc-experience-reveal{opacity:1;visibility:visible;transform:translateY(0)}
 }
+
+
+/* Seven signature experiences layout */
+.pc-experience-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.pc-experience-card{height:100%}
+.pc-experience-image{height:250px}
+@media(max-width:1050px){
+  .pc-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .pc-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pc-experience-image{height:205px}
+}
+@media(max-width:420px){
+  .pc-experience-grid{grid-template-columns:1fr}
+  .pc-experience-image{height:235px}
+}
