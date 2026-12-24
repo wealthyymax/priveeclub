@@ -172,3 +172,26 @@
  .pc-text-link{font-size:8px}
  .pc-header-cta{font-size:8px}
 }
+
+
+/* Experience cards: sliding detail panels with touch-friendly toggle */
+.pc-experience-card{position:relative;overflow:hidden}
+.pc-experience-image{position:relative;overflow:hidden}
+.pc-experience-image>img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.pc-experience-reveal{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:25px 24px 20px;background:linear-gradient(145deg,rgba(248,245,236,.97),rgba(239,232,216,.97));color:#393a32;transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.7,.2,1);box-shadow:0 -8px 25px #17191412}
+.pc-experience-reveal p{font-size:11px;line-height:1.85;color:#626257;margin:12px 0 15px}
+.pc-reveal-signoff{font-size:8px;letter-spacing:.14em;color:#9a7d4b}
+.pc-experience-card:hover .pc-experience-reveal,.pc-experience-card:focus-within .pc-experience-reveal,.pc-experience-card.is-open .pc-experience-reveal{transform:translateY(0)}
+.pc-experience-card:hover .pc-experience-image>img,.pc-experience-card.is-open .pc-experience-image>img{transform:scale(1.045)}
+.pc-experience-copy{position:relative}
+.pc-experience-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:0;border:0;background:transparent;color:#987b49;font-size:9px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.pc-experience-toggle svg{transition:transform .2s}
+.pc-experience-toggle:hover svg{transform:translate(2px,-2px)}
+@media(max-width:760px){
+ .pc-experience-reveal{padding:16px 15px 14px}
+ .pc-experience-reveal p{font-size:10px;line-height:1.65;margin:8px 0 10px}
+ .pc-reveal-signoff{font-size:7px}
+ .pc-experience-card:hover .pc-experience-reveal{transform:translateY(102%)}
+ .pc-experience-card.is-open .pc-experience-reveal,.pc-experience-card:focus-within .pc-experience-reveal{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.pc-experience-reveal,.pc-experience-image>img{transition:none}}
