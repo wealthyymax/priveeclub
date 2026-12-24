@@ -262,3 +262,29 @@
   .pc-experience-grid{grid-template-columns:1fr}
   .pc-experience-image{height:235px}
 }
+
+
+/* Membership value and Founding Circle sections */
+.pc-membership{background:#f7f4ec}
+.pc-membership-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ded4c1;border:1px solid #ded4c1;margin-top:42px}
+.pc-membership-grid article{background:#f7f4ec;padding:28px 24px 30px;min-height:218px}
+.pc-membership-number{display:block;color:#a58a58;font-size:10px;letter-spacing:.16em;margin-bottom:25px}
+.pc-membership-grid h3{font-family:Georgia,serif;font-size:20px;font-weight:400;color:#34362f;margin:0 0 12px}
+.pc-membership-grid p{font-size:12px;line-height:1.85;color:#6c6b60;margin:0}
+.pc-founding{display:grid;grid-template-columns:1.35fr .65fr;gap:8%;align-items:center;margin-top:74px;padding:48px 5%;background:linear-gradient(120deg,#282b25,#3c3b30);color:#f7f2e7}
+.pc-founding .pc-eyebrow{color:#d2b77e}
+.pc-founding h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);font-weight:400;line-height:1.12;margin:14px 0}
+.pc-founding h2 em{color:#d6bd8b;font-weight:400}
+.pc-founding>div:first-child p{max-width:650px;color:#e0dbcf;font-size:13px;line-height:1.9}
+.pc-founding-aside{border-left:1px solid #716b58;padding-left:30px}
+.pc-founding-mark{display:flex;width:48px;height:48px;align-items:center;justify-content:center;border:1px solid #bca16d;color:#d6bd8b;border-radius:50%;margin-bottom:18px}
+.pc-founding-aside strong{display:block;font-family:Georgia,serif;font-size:19px;font-weight:400}
+.pc-founding-aside p{font-size:12px;line-height:1.8;color:#d5d0c4;margin:10px 0 20px}
+@media(max-width:1050px){.pc-membership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .pc-membership-grid{grid-template-columns:1fr}
+ .pc-membership-grid article{min-height:0;padding:23px 20px}
+ .pc-membership-number{margin-bottom:14px}
+ .pc-founding{grid-template-columns:1fr;gap:28px;margin-top:46px;padding:34px 25px}
+ .pc-founding-aside{border-left:0;border-top:1px solid #716b58;padding:25px 0 0}
+}
