@@ -12,10 +12,10 @@ const photos = {
 };
 
 const experiences = [
-  { tag: "DINING & SOCIAL", title: "The art of a wonderful table", copy: "Intimate dinners, chef-led evenings and conversations that linger.", image: photos.dinner, icon: Wine },
-  { tag: "CULTURE & ENTERTAINMENT", title: "A little more culture", copy: "Theatre, live music, comedy and thoughtfully chosen nights out.", image: photos.culture, icon: Music2 },
-  { tag: "TRAVEL & DISCOVERY", title: "Take the scenic route", copy: "Beautiful day escapes, heritage trails and considered journeys.", image: photos.travel, icon: Plane },
-  { tag: "INTERESTS & WELLBEING", title: "Make room for what you love", copy: "Gardens, sport, movement and new interests shared with others.", image: photos.garden, icon: Flower2 },
+  { tag: "DINING & SOCIAL", title: "The art of a wonderful table", copy: "Intimate dinners, chef-led evenings and conversations that linger.", detail: "Discover intimate hosted dinners, chef-led evenings, wine-free tasting experiences and relaxed social tables. Come on your own or with a partner; our aim is to make every guest feel welcome and part of the conversation.", image: photos.dinner, icon: Wine },
+  { tag: "CULTURE & ENTERTAINMENT", title: "A little more culture", copy: "Theatre, live music, comedy and thoughtfully chosen nights out.", detail: "Enjoy theatre, concerts, live music, talks, exhibitions and comedy in carefully selected company. From a special night out to a small cultural gathering, each experience is chosen for its atmosphere and shared enjoyment.", image: photos.culture, icon: Music2 },
+  { tag: "TRAVEL & DISCOVERY", title: "Take the scenic route", copy: "Beautiful day escapes, heritage trails and considered journeys.", detail: "Explore heritage walks, scenic day trips, short breaks and thoughtfully planned journeys. Discover new places at a comfortable pace, with the pleasure of good company and practical details considered.", image: photos.travel, icon: Plane },
+  { tag: "INTERESTS & WELLBEING", title: "Make room for what you love", copy: "Gardens, sport, movement and new interests shared with others.", detail: "Make time for gardens, art, reading, gentle movement, racquet sports, learning and new hobbies. Join an existing interest or try something different alongside members who enjoy discovering together.", image: photos.garden, icon: Flower2 },
 ];
 
 const sampleEvents = [
@@ -124,7 +124,8 @@ export default function App() {
   const [joinMembership, setJoinMembership] = useState("Individual");
   const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
-  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["For Corporates", "#corporate"], ["Companionship", "#companionship"]];
+  const [activeExperience, setActiveExperience] = useState(-1);
+  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#experiences"], ["For Corporates", "#corporate"], ["Companionship", "#companionship"]];
   const faqs = [
     ["Who is PriveeClub for?", "PriveeClub is being created for independent, curious adults aged 50+ who enjoy good company, thoughtful experiences and discovering new interests."],
     ["Can I join on my own?", "Absolutely. Individual membership is designed to make it easy to arrive solo and feel part of the group. Couple membership is also planned."],
@@ -157,23 +158,18 @@ export default function App() {
 
       <section className="pc-intro pc-section" id="club">
         <div className="pc-intro-label"><span className="pc-eyebrow">A DIFFERENT KIND OF CLUB</span><span className="pc-rule"/></div>
-        <div className="pc-intro-main"><h2>Not just a calendar.<br/><em>A community.</em></h2><div><p className="pc-intro-lead">The best chapters are never lived on the sidelines.</p><p className="pc-muted">PriveeClub brings together people who believe life should stay expansive at every age. A place to share interests, enjoy exceptional experiences and build genuine friendships — at your own pace, in your own way.</p><a className="pc-underlink" href="#membership">Discover the Privee approach <ArrowRight size={16}/></a></div></div>
+        <div className="pc-intro-main"><h2>Not just a calendar.<br/><em>A community.</em></h2><div><p className="pc-intro-lead">The best chapters are never lived on the sidelines.</p><p className="pc-muted">PriveeClub brings together people who believe life should stay expansive at every age. A place to share interests, enjoy exceptional experiences and build genuine friendships — at your own pace, in your own way.</p><a className="pc-underlink" href="#experiences">Discover the Privee approach <ArrowRight size={16}/></a></div></div>
       </section>
 
       <section className="pc-experiences pc-section" id="experiences">
         <div className="pc-section-heading"><div><span className="pc-eyebrow">THE GOOD LIFE, WELL CURATED</span><h2>Find your kind of <em>extraordinary.</em></h2></div><p>From spontaneous afternoons to evenings worth dressing up for, discover experiences that bring people together.</p></div>
-        <div className="pc-experience-grid">{experiences.map((item, i) => <article className="pc-experience-card" key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><a href="#membership" aria-label={`Learn about ${item.title}`}><ArrowUpRight size={19}/></a></div></article>)}</div>
+        <div className="pc-experience-grid">{experiences.map((item, i) => <article className={`pc-experience-card ${activeExperience === i ? "is-open" : ""}`} key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span><div className="pc-experience-reveal"><span className="pc-eyebrow">A CLOSER LOOK</span><p>{item.detail}</p><span className="pc-reveal-signoff">THOUGHTFULLY CURATED FOR MEMBERS</span></div></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><button type="button" className="pc-experience-toggle" aria-expanded={activeExperience === i} onClick={() => setActiveExperience(activeExperience === i ? -1 : i)}>{activeExperience === i ? "Close details" : "Discover more"} <ArrowUpRight size={17}/></button></div></article>)}</div>
       </section>
 
       <section className="pc-events pc-section" id="calendar">
         <div className="pc-section-heading"><div><span className="pc-eyebrow">A TASTE OF WHAT'S POSSIBLE</span><h2>Make a date with <em>something new.</em></h2></div><p>A glimpse of the intimate gatherings and shared discoveries we aspire to bring to the club.</p></div>
         <div className="pc-event-list">{sampleEvents.map((event, i) => <article className="pc-event-row" key={event.title}><div className="pc-event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="pc-event-detail"><h3>{event.title}</h3><p>{event.type} <span>·</span> {event.place}</p></div><span className="pc-event-status">ILLUSTRATIVE PROGRAMME</span><ArrowUpRight className="pc-event-arrow" size={20}/></article>)}</div>
         <p className="pc-disclaimer">The programme above is illustrative only. Dates, venues and availability are not confirmed; no reservations are being accepted.</p>
-      </section>
-
-      <section className="pc-membership pc-section" id="membership">
-        <div className="pc-membership-photo" style={{ backgroundImage: `linear-gradient(0deg, rgba(20,22,20,.15), rgba(20,22,20,.02)), url("${photos.lounge}")` }}><span className="pc-photo-stamp"><Crown size={20}/><small>THE PRIVEE<br/>EXPERIENCE</small></span></div>
-        <div className="pc-membership-copy"><span className="pc-eyebrow">YOUR PLACE IN THE CLUB</span><h2>Belong to a life<br/><em>well shared.</em></h2><p>Membership is the beginning of a richer social calendar — shaped around your interests, your city and the company you enjoy.</p><ul><li><CheckCircle2/> Curated social and cultural experiences</li><li><CheckCircle2/> A community of like-minded members</li><li><CheckCircle2/> Individual and couple membership options</li><li><CheckCircle2/> Considered privileges and partner experiences</li></ul><button className="pc-button pc-button-dark" onClick={() => setJoinOpen(true)}>Explore membership <ArrowRight size={16}/></button><small className="pc-membership-note">Membership plans, fees and benefits will be published before enrolment opens.</small></div>
       </section>
 
       <section className="pc-corporate pc-section" id="corporate">
@@ -214,7 +210,7 @@ export default function App() {
       <section className="pc-final-cta"><span className="pc-eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>Make room for <em>more.</em></h2><p>More experiences. More connections. More life in every day.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Start a membership conversation <ArrowRight size={17}/></button></section>
     </main>
 
-    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#corporate">For Corporates</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
+    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#experiences">Membership</a><a href="#corporate">For Corporates</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
     {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
