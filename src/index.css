@@ -44,3 +44,12 @@
   .pc-hero-buttons{margin-top:13px}
   .pc-hero-foot{margin-top:13px}
 }
+
+
+/* Keep anchor destinations clear of the fixed masthead and reduce dead space */
+.pc-site section[id]{scroll-margin-top:122px}
+#experiences.pc-section,#membership.pc-section{padding-top:58px}
+@media(max-width:760px){
+  .pc-site section[id]{scroll-margin-top:106px}
+  #experiences.pc-section,#membership.pc-section{padding-top:42px}
+}
