@@ -213,3 +213,35 @@
   .pc-menu-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:4px;color:#665b46;border:1px solid #cbb98f;border-radius:3px;background:transparent}
   .pc-menu-toggle svg{width:22px;height:22px}
 }
+
+
+/* Experience detail panels: allow longer cards to display fully across the card */
+.pc-experience-card{overflow:hidden;min-height:435px}
+.pc-experience-image{overflow:visible}
+.pc-experience-reveal{
+  top:0;
+  bottom:auto;
+  height:auto;
+  min-height:100%;
+  max-height:none;
+  overflow:visible;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(14px);
+  transition:opacity .28s ease,transform .32s ease,visibility .28s ease;
+}
+.pc-experience-card:hover .pc-experience-reveal,
+.pc-experience-card:focus-within .pc-experience-reveal,
+.pc-experience-card.is-open .pc-experience-reveal{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+@media(max-width:760px){
+  .pc-experience-card{min-height:0}
+  .pc-experience-image{overflow:visible}
+  .pc-experience-reveal{padding:16px 15px 14px}
+  .pc-experience-card:hover .pc-experience-reveal{opacity:0;visibility:hidden;transform:translateY(14px)}
+  .pc-experience-card.is-open .pc-experience-reveal,
+  .pc-experience-card:focus-within .pc-experience-reveal{opacity:1;visibility:visible;transform:translateY(0)}
+}
