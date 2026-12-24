@@ -170,16 +170,16 @@ export default function App() {
       </section>
 
       <section className="pc-membership pc-section" id="membership">
-        <div className="pc-section-heading"><div><span className="pc-eyebrow">MORE THAN MEMBERSHIP</span><h2>Belong to a life<br/><em>well shared.</em></h2></div><p>PriveeClub is being shaped around the things that make a social life genuinely rewarding: shared interests, thoughtful introductions, special invitations and the ease of having someone bring the details together.</p></div>
+        <div className="pc-section-heading"><div><span className="pc-eyebrow">THE PRIVEE MEMBERSHIP</span><h2>More life.<br/><em>Better shared.</em></h2></div><p>A thoughtful social circle, distinctive experiences and invitations worth looking forward to.</p></div>
         <div className="pc-membership-grid">
-          <article><span className="pc-membership-number">01</span><h3>The Privee Circle</h3><p>Build familiar connections through small gatherings and interest-led groups. Come on your own or with a partner; feel welcome from the first hello.</p></article>
-          <article><span className="pc-membership-number">02</span><h3>The Privee Invitation</h3><p>Look forward to carefully selected experiences, intimate occasions and limited-group gatherings as the programme develops.</p></article>
-          <article><span className="pc-membership-number">03</span><h3>Bring Someone Along</h3><p>Introduce a friend or guest to selected experiences and let them discover the warmth of the PriveeClub community.</p></article>
-          <article><span className="pc-membership-number">04</span><h3>Considered Assistance</h3><p>Our ambition is to make joining an experience feel effortless, with clear information and helpful coordination as services become available.</p></article>
+          <article><span className="pc-membership-number">01</span><h3>Good Company</h3><p>Meet people who share your interests.</p></article>
+          <article><span className="pc-membership-number">02</span><h3>Curated Experiences</h3><p>Enjoy our six signature experience collections.</p></article>
+          <article><span className="pc-membership-number">03</span><h3>Special Invitations</h3><p>Discover intimate gatherings and select events.</p></article>
+          <article><span className="pc-membership-number">04</span><h3>Come Together</h3><p>Join individually, as a couple or with a guest where offered.</p></article>
         </div>
-        <div className="pc-founding">
-          <div><span className="pc-eyebrow">AN INVITATION TO HELP SHAPE WHAT'S NEXT</span><h2>Become part of<br/><em>The Founding Circle.</em></h2><p>We're welcoming expressions of interest from people who would like to help shape the first chapter of PriveeClub in Hyderabad. Founding members will be recognised as part of the club's beginning and invited to share what they would love the community to become.</p></div>
-          <div className="pc-founding-aside"><span className="pc-founding-mark"><Crown size={25}/></span><strong>A considered beginning.</strong><p>Connect with the founding team, share your interests and hear about the membership programme as it takes shape.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Express your interest <ArrowRight size={16}/></button></div>
+        <div className="pc-founding pc-founding-compact">
+          <div><span className="pc-eyebrow">HYDERABAD · FOUNDING MEMBERS</span><h2>Be part of <em>the beginning.</em></h2><p>Help shape PriveeClub's first chapter and receive founding member recognition.</p></div>
+          <div className="pc-founding-aside"><strong>The Founding Circle</strong><p>Register your interest and hear about membership as it takes shape.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Register interest <ArrowRight size={16}/></button></div>
         </div>
       </section>
 
