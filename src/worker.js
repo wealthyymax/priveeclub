@@ -29,7 +29,7 @@ function emailValid(email) {
 function razorpayAuth(env) {
   return "Basic " + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
 }
-async function sendEmail(to, subject, html, env) {
+async function sendEmail(to, subject, html, env, replyTo = null) {
   if (!env.BREVO_API_KEY || !env.EMAIL_FROM) throw new Error("Email service is not configured.");
   const fromEmail = env.EMAIL_FROM;
   const fromName = env.EMAIL_FROM_NAME || "PriveeClub";
@@ -39,6 +39,7 @@ async function sendEmail(to, subject, html, env) {
     body: JSON.stringify({
       sender: { name: fromName, email: fromEmail },
       to: [{ email: to }],
+      ...(replyTo ? { replyTo: { email: replyTo } } : {}),
       subject,
       htmlContent: html,
     }),
@@ -192,10 +193,44 @@ async function verifyBooking(request, env, member) {
   } catch (error) { console.error("Booking confirmation email failed", error); }
   return json({ success: true });
 }
+async function submitEnquiry(request, env) {
+  const body = await readBody(request);
+  const name = String(body.name || "").trim();
+  const email = String(body.email || "").trim().toLowerCase();
+  const phone = String(body.phone || "").trim();
+  const city = String(body.city || "").trim();
+  const membership = String(body.membership || "").trim();
+  const note = String(body.note || "").trim();
+  if (name.length < 2 || name.length > 100) return json({ error: "Please enter your full name." }, 400);
+  if (!emailValid(email)) return json({ error: "Please enter a valid email address." }, 400);
+  if (phone.length > 30 || note.length > 2000 || !["Hyderabad","Mumbai","Delhi NCR","Bengaluru","Chennai"].includes(city) || !["Individual","Couple","Corporate"].includes(membership)) {
+    return json({ error: "Please check your enquiry details and try again." }, 400);
+  }
+  const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM contact_enquiries WHERE email=? AND created_at>?")
+    .bind(email, Date.now() - 15 * 60 * 1000).first();
+  if ((recent?.total || 0) >= 3) return json({ error: "Too many enquiries have been sent from this email. Please try again later." }, 429);
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  await env.DB.prepare("INSERT INTO contact_enquiries(id,name,email,phone,city,membership,note,status,created_at) VALUES(?,?,?,?,?,?,?,'pending',?)")
+    .bind(id,name,email,phone,city,membership,note,now).run();
+  const safe = value => value.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const subject = membership === "Corporate" ? "New PriveeClub corporate partnership enquiry" : "New PriveeClub membership enquiry";
+  const html = `<div style="font-family:Arial,sans-serif;color:#252720;max-width:620px;margin:auto;padding:24px"><h2>New PriveeClub enquiry</h2><p><b>Enquiry type:</b> ${safe(membership)}</p><p><b>Name:</b> ${safe(name)}</p><p><b>Email:</b> ${safe(email)}</p><p><b>Phone:</b> ${safe(phone || "Not provided")}</p><p><b>City:</b> ${safe(city)}</p><p><b>Interests / message:</b><br/>${safe(note || "Not provided").replace(/\n/g,"<br/>")}</p><p style="color:#777;font-size:12px">Submitted through the PriveeClub website.</p></div>`;
+  try {
+    await sendEmail("priveeclub@zohomail.in", subject, html, env, email);
+    await env.DB.prepare("UPDATE contact_enquiries SET status='sent',sent_at=? WHERE id=?").bind(Date.now(),id).run();
+  } catch (error) {
+    await env.DB.prepare("UPDATE contact_enquiries SET status='failed' WHERE id=?").bind(id).run();
+    console.error("Membership enquiry email failed", error);
+    return json({ error: "We could not deliver your enquiry right now. Please try again later or email priveeclub@zohomail.in." }, 503);
+  }
+  return json({ success: true, message: "Your enquiry has been sent to the PriveeClub team." });
+}
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (!originAllowed(request, env)) return json({ error: "Request origin not allowed." }, 403);
+  if (request.method === "POST" && path === "/api/enquiries") return submitEnquiry(request, env);
   if (request.method === "GET" && path === "/api/events") {
     await releaseExpiredPending(env);
     const result = await env.DB.prepare("SELECT id,title,description,event_date,venue,city,member_price_paise,guest_price_paise,capacity,seats_left,status FROM events WHERE status='published' AND event_date>=? ORDER BY event_date")
