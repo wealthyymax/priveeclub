@@ -31,8 +31,8 @@ function Brand({ inverse = false }) {
   </a>;
 }
 
-function JoinModal({ onClose }) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", city: "Hyderabad", membership: "Individual", note: "" });
+function JoinModal({ onClose, defaultMembership = "Individual" }) {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", city: "Hyderabad", membership: defaultMembership, note: "" });
   const [submitted, setSubmitted] = useState(false);
   const update = e => setForm({ ...form, [e.target.name]: e.target.value });
   return <div className="pc-modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
@@ -42,13 +42,32 @@ function JoinModal({ onClose }) {
         <span className="pc-eyebrow">YOUR NEXT CHAPTER</span>
         <h2 id="join-title">Begin a conversation.</h2>
         <p className="pc-muted">Share a few details and our membership team can help you learn more about PriveeClub.</p>
-        <form className="pc-form" onSubmit={e => { e.preventDefault(); setSubmitted(true); }}>
+        <form className="pc-form" onSubmit={e => {
+          e.preventDefault();
+          if (form.membership === "Corporate") {
+            const subject = "Corporate PriveeClub Enquiry";
+            const body = [
+              "Hello PriveeClub team,",
+              "",
+              "I would like to discuss a corporate partnership.",
+              "",
+              `Name: ${form.name}`,
+              `Email: ${form.email}`,
+              `Phone: ${form.phone || "Not provided"}`,
+              `City: ${form.city}`,
+              `Enquiry: ${form.note || "Please contact me to discuss sponsored PriveeClub access for employees aged 50+ and/or employees' parents aged 50+."}`
+            ].join("\\n");
+            window.location.href = `mailto:priveeclub@zohomail.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            return;
+          }
+          setSubmitted(true);
+        }}>
           <label>Full name<input name="name" required value={form.name} onChange={update} placeholder="Your name"/></label>
           <div className="pc-form-row"><label>Email address<input name="email" type="email" required value={form.email} onChange={update} placeholder="you@example.com"/></label><label>Phone number<input name="phone" type="tel" value={form.phone} onChange={update} placeholder="+91"/></label></div>
-          <div className="pc-form-row"><label>City<select name="city" value={form.city} onChange={update}><option>Hyderabad</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Chennai</option></select></label><label>Membership<select name="membership" value={form.membership} onChange={update}><option>Individual</option><option>Couple</option></select></label></div>
+          <div className="pc-form-row"><label>City<select name="city" value={form.city} onChange={update}><option>Hyderabad</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Chennai</option></select></label><label>Membership<select name="membership" value={form.membership} onChange={update}><option>Individual</option><option>Couple</option><option>Corporate</option></select></label></div>
           <label>What would you most enjoy? <span className="pc-optional">(optional)</span><textarea name="note" value={form.note} onChange={update} rows="3" placeholder="Dining, culture, travel, meeting new people…"/></label>
-          <button className="pc-button pc-button-gold pc-button-full" type="submit">Continue <ArrowRight size={17}/></button>
-          <p className="pc-form-note">This preview form is not yet connected to membership application processing. No information is transmitted or stored.</p>
+          <button className="pc-button pc-button-gold pc-button-full" type="submit">{form.membership === "Corporate" ? "Discuss a corporate partnership" : "Continue"} <ArrowRight size={17}/></button>
+          <p className="pc-form-note">{form.membership === "Corporate" ? "Your email app will open with your corporate enquiry addressed to PriveeClub." : "This preview form is not yet connected to membership application processing. No information is transmitted or stored."}</p>
         </form>
       </> : <div className="pc-success"><CheckCircle2 size={42}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your details have been entered in this preview. Secure membership enquiries will be enabled when the application service is connected.</p><button className="pc-button pc-button-dark" onClick={onClose}>Close</button></div>}
     </div>
@@ -102,6 +121,7 @@ function BookingModal({ onClose }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [joinOpen, setJoinOpen] = useState(false);
+  const [joinMembership, setJoinMembership] = useState("Individual");
   const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
   const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["For Employers", "#corporate"], ["Companionship", "#companionship"]];
@@ -176,7 +196,7 @@ export default function App() {
         </div>
         <div className="pc-corporate-bottom">
           <p>Employer-sponsored memberships, gifted access and tailored group arrangements can be discussed with our team.</p>
-          <a className="pc-button pc-button-dark" href="mailto:priveeclub@zohomail.in?subject=Corporate%20PriveeClub%20Enquiry">Discuss a corporate partnership <ArrowRight size={16}/></a>
+          <button className="pc-button pc-button-dark" onClick={() => { setJoinMembership("Corporate"); setJoinOpen(true); }}>Discuss a corporate partnership <ArrowRight size={16}/></button>
         </div>
       </section>
 
