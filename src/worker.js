@@ -13,7 +13,7 @@ const randomToken = (size = 32) => {
   crypto.getRandomValues(bytes);
   return hex(bytes);
 };
-const cookie = (value, maxAge) => \`pc_session=\${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=\${maxAge}\`;
+const cookie = (value, maxAge) => `pc_session=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 const clearCookie = () => cookie("", 0);
 
 async function readBody(request) {
@@ -27,7 +27,7 @@ function emailValid(email) {
   return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
 }
 function razorpayAuth(env) {
-  return "Basic " + btoa(\`\${env.RAZORPAY_KEY_ID}:\${env.RAZORPAY_KEY_SECRET}\`);
+  return "Basic " + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
 }
 async function sendEmail(to, subject, html, env) {
   if (!env.BREVO_API_KEY || !env.EMAIL_FROM) throw new Error("Email service is not configured.");
@@ -83,13 +83,13 @@ async function requestOtp(request, env) {
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
   const pepper = env.OTP_PEPPER;
   if (!pepper) return json({ error: "Member sign-in is not configured yet. Please contact the administrator." }, 503);
-  const codeHash = await digest(\`\${email}:\${code}:\${pepper}\`);
+  const codeHash = await digest(`${email}:${code}:${pepper}`);
   await env.DB.prepare("DELETE FROM otp_codes WHERE email=?").bind(email).run();
   await env.DB.prepare("INSERT INTO otp_codes(email,code_hash,expires_at,created_at,attempts) VALUES(?,?,?,?,0)")
     .bind(email, codeHash, now + OTP_MINUTES * 60 * 1000, now).run();
   try {
     await sendEmail(email, "Your PriveeClub sign-in code",
-      \`<div style="font-family:Arial,sans-serif;color:#252720;max-width:520px;margin:auto;padding:28px"><p style="letter-spacing:3px;color:#a1844f">PRIVEE CLUB</p><h2>Your sign-in code</h2><p>Use this one-time code to access member bookings:</p><p style="font-size:32px;letter-spacing:8px;font-weight:bold">\${code}</p><p>This code expires in 10 minutes. If you did not request it, you can ignore this email.</p></div>\`, env);
+      `<div style="font-family:Arial,sans-serif;color:#252720;max-width:520px;margin:auto;padding:28px"><p style="letter-spacing:3px;color:#a1844f">PRIVEE CLUB</p><h2>Your sign-in code</h2><p>Use this one-time code to access member bookings:</p><p style="font-size:32px;letter-spacing:8px;font-weight:bold">${code}</p><p>This code expires in 10 minutes. If you did not request it, you can ignore this email.</p></div>`, env);
   } catch (error) {
     await env.DB.prepare("DELETE FROM otp_codes WHERE email=?").bind(email).run();
     throw error;
@@ -103,7 +103,7 @@ async function verifyOtp(request, env) {
   if (!emailValid(email) || !/^\d{6}$/.test(code)) return json({ error: "Enter your email and six-digit code." }, 400);
   const row = await env.DB.prepare("SELECT * FROM otp_codes WHERE email=? ORDER BY created_at DESC LIMIT 1").bind(email).first();
   if (!row || row.expires_at < Date.now() || row.attempts >= 5) return json({ error: "Your code has expired. Please request a new one." }, 400);
-  const codeHash = await digest(\`\${email}:\${code}:\${env.OTP_PEPPER || ""}\`);
+  const codeHash = await digest(`${email}:${code}:${env.OTP_PEPPER || ""}`);
   if (codeHash !== row.code_hash) {
     await env.DB.prepare("UPDATE otp_codes SET attempts=attempts+1 WHERE id=?").bind(row.id).run();
     return json({ error: "The code is incorrect. Please check and try again." }, 400);
@@ -173,9 +173,9 @@ async function verifyBooking(request, env, member) {
   if (booking.status === "confirmed") return json({ success: true });
   const expected = await crypto.subtle.sign("HMAC", await crypto.subtle.importKey(
     "raw", new TextEncoder().encode(env.RAZORPAY_KEY_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
-  ), new TextEncoder().encode(\`\${orderId}|\${paymentId}\`));
+  ), new TextEncoder().encode(`${orderId}|${paymentId}`));
   if (hex(expected) !== signature) return json({ error: "Payment signature verification failed." }, 400);
-  const paymentResponse = await fetch(\`https://api.razorpay.com/v1/payments/\${paymentId}\`, {
+  const paymentResponse = await fetch(`https://api.razorpay.com/v1/payments/${paymentId}`, {
     headers: { authorization: razorpayAuth(env) },
   });
   if (!paymentResponse.ok) return json({ error: "We could not confirm the payment status. Please contact the membership team before retrying." }, 502);
@@ -188,7 +188,7 @@ async function verifyBooking(request, env, member) {
   try {
     const event = await env.DB.prepare("SELECT title,event_date,venue,city FROM events WHERE id=?").bind(booking.event_id).first();
     await sendEmail(member.email, "Your PriveeClub booking is confirmed",
-      \`<div style="font-family:Arial,sans-serif;color:#252720;padding:24px"><h2>Your place is confirmed</h2><p>\${event?.title || "PriveeClub event"}</p><p>\${event?.venue || ""}, \${event?.city || ""}</p><p>Places: \${booking.seats}</p><p>Amount paid: ₹\${(booking.amount_paise / 100).toLocaleString("en-IN")}</p><p>Thank you for being part of PriveeClub.</p></div>\`, env);
+      `<div style="font-family:Arial,sans-serif;color:#252720;padding:24px"><h2>Your place is confirmed</h2><p>${event?.title || "PriveeClub event"}</p><p>${event?.venue || ""}, ${event?.city || ""}</p><p>Places: ${booking.seats}</p><p>Amount paid: ₹${(booking.amount_paise / 100).toLocaleString("en-IN")}</p><p>Thank you for being part of PriveeClub.</p></div>`, env);
   } catch (error) { console.error("Booking confirmation email failed", error); }
   return json({ success: true });
 }
