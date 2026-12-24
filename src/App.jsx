@@ -104,12 +104,13 @@ export default function App() {
   const [joinOpen, setJoinOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
-  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["Companionship", "#companionship"]];
+  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["For Employers", "#corporate"], ["Companionship", "#companionship"]];
   const faqs = [
     ["Who is PriveeClub for?", "PriveeClub is being created for independent, curious adults aged 50+ who enjoy good company, thoughtful experiences and discovering new interests."],
     ["Can I join on my own?", "Absolutely. Individual membership is designed to make it easy to arrive solo and feel part of the group. Couple membership is also planned."],
     ["Which cities will you serve?", "Our initial city focus is Hyderabad, Mumbai, Delhi NCR, Bengaluru and Chennai. Experience availability will vary by city as the club develops."],
     ["Are the events shown on this page confirmed?", "No. The events shown are illustrative examples of the kinds of experiences PriveeClub aims to curate. They are not live bookings or confirmed events."],
+    ["Can an employer provide PriveeClub access to employees or their parents?", "Yes. Employers can enquire about sponsored access for employees aged 50+ or as a benefit for employees’ parents aged 50+. We can discuss suitable membership and group arrangements."] ,
   ];
 
   return <div className="pc-site">
@@ -155,6 +156,30 @@ export default function App() {
         <div className="pc-membership-copy"><span className="pc-eyebrow">YOUR PLACE IN THE CLUB</span><h2>Belong to a life<br/><em>well shared.</em></h2><p>Membership is the beginning of a richer social calendar — shaped around your interests, your city and the company you enjoy.</p><ul><li><CheckCircle2/> Curated social and cultural experiences</li><li><CheckCircle2/> A community of like-minded members</li><li><CheckCircle2/> Individual and couple membership options</li><li><CheckCircle2/> Considered privileges and partner experiences</li></ul><button className="pc-button pc-button-dark" onClick={() => setJoinOpen(true)}>Explore membership <ArrowRight size={16}/></button><small className="pc-membership-note">Membership plans, fees and benefits will be published before enrolment opens.</small></div>
       </section>
 
+      <section className="pc-corporate pc-section" id="corporate">
+        <div className="pc-corporate-intro">
+          <span className="pc-eyebrow">A THOUGHTFUL BENEFIT FOR EVERY GENERATION</span>
+          <h2>Give the gift of<br/><em>a life well shared.</em></h2>
+          <p>Recognise the people who have shaped your employees' lives. PriveeClub partners with employers to make enriching social experiences and meaningful connections accessible to adults aged 50+.</p>
+        </div>
+        <div className="pc-corporate-options">
+          <article>
+            <span className="pc-corporate-number">01</span>
+            <h3>For employees aged 50+</h3>
+            <p>Offer PriveeClub access as a lifestyle and wellbeing benefit for experienced employees entering or enjoying their next chapter.</p>
+          </article>
+          <article>
+            <span className="pc-corporate-number">02</span>
+            <h3>For employees' parents aged 50+</h3>
+            <p>Extend the benefit to parents of your employees. Give them opportunities to meet people, explore interests and enjoy thoughtfully curated experiences.</p>
+          </article>
+        </div>
+        <div className="pc-corporate-bottom">
+          <p>Employer-sponsored memberships, gifted access and tailored group arrangements can be discussed with our team.</p>
+          <a className="pc-button pc-button-dark" href="mailto:priveeclub@zohomail.in?subject=Corporate%20PriveeClub%20Enquiry">Discuss a corporate partnership <ArrowRight size={16}/></a>
+        </div>
+      </section>
+
       <section className="pc-companionship" id="companionship">
         <div className="pc-companion-icon"><Heart size={27}/></div><div className="pc-companion-copy"><span className="pc-eyebrow">A COMMUNITY THAT CARES</span><h2>Sometimes, the best plan<br/><em>is simply good company.</em></h2><p>We are exploring a voluntary Companion Programme — connecting members who would enjoy sharing conversation, a walk, a cup of tea or a day together. Always by mutual choice, with thoughtful safeguards and clear boundaries.</p><span className="pc-coming-soon">A FUTURE COMMUNITY INITIATIVE · NOT YET OPEN</span></div><div className="pc-companion-aside"><Users size={22}/><p>Friendship, freely given.<br/>Connection, thoughtfully made.</p></div>
       </section>
@@ -169,7 +194,7 @@ export default function App() {
       <section className="pc-final-cta"><span className="pc-eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>Make room for <em>more.</em></h2><p>More experiences. More connections. More life in every day.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Start a membership conversation <ArrowRight size={17}/></button></section>
     </main>
 
-    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
+    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#corporate">For Employers</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
     {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
