@@ -169,6 +169,22 @@ export default function App() {
         <div className="pc-intro-main"><h2>Not just a calendar.<br/><em>A community.</em></h2><div><p className="pc-intro-lead">The best chapters are never lived on the sidelines.</p><p className="pc-muted">PriveeClub brings together people who believe life should stay expansive at every age. A place to share interests, enjoy exceptional experiences and build genuine friendships — at your own pace, in your own way.</p><a className="pc-underlink" href="#experiences">Discover the Privee approach <ArrowRight size={16}/></a></div></div>
       </section>
 
+      <section className="pc-values pc-section">
+        <div className="pc-values-heading"><span className="pc-eyebrow">THE DETAILS MATTER</span><h2>Good experiences.<br/><em>Good people. Good sense.</em></h2></div>
+        <div className="pc-value-grid"><div><ShieldCheck/><h3>Thoughtful by design</h3><p>Clear expectations, respect for privacy and a considered approach to member wellbeing.</p></div><div><Star/><h3>Quality over quantity</h3><p>Smaller, well-considered experiences rather than an endless list of events.</p></div><div><Heart/><h3>Connection, naturally</h3><p>Come as you are. Join in as much or as little as feels right to you.</p></div></div>
+      </section>
+
+      <section className="pc-experiences pc-section" id="experiences">
+        <div className="pc-section-heading"><div><span className="pc-eyebrow">SIX SIGNATURE EXPERIENCE COLLECTIONS</span><h2>Find your kind of <em>extraordinary.</em></h2></div><p>From club sports and gourmet socials to dance, cinema and countryside escapes, every experience is thoughtfully selected to be enjoyed together.</p></div>
+        <div className="pc-experience-grid">{experiences.map((item, i) => <article className={`pc-experience-card ${activeExperience === i ? "is-open" : ""}`} key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span><div className="pc-experience-reveal"><span className="pc-eyebrow">A CLOSER LOOK</span><p>{item.detail}</p><span className="pc-reveal-signoff">THOUGHTFULLY CURATED FOR MEMBERS</span></div></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><button type="button" className="pc-experience-toggle" aria-expanded={activeExperience === i} onClick={() => setActiveExperience(activeExperience === i ? -1 : i)}>{activeExperience === i ? "Close details" : "Discover more"} <ArrowUpRight size={17}/></button></div></article>)}</div>
+      </section>
+
+      <section className="pc-events pc-section" id="calendar">
+        <div className="pc-section-heading"><div><span className="pc-eyebrow">A PREVIEW OF THE PROGRAMME</span><h2>Something to look <em>forward to.</em></h2></div><p>A preview of the kinds of intimate gatherings and shared discoveries we hope to curate. Confirmed events will be published for members when arrangements are in place.</p></div>
+        <div className="pc-event-list">{sampleEvents.map((event, i) => <article className="pc-event-row" key={event.title}><div className="pc-event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="pc-event-detail"><h3>{event.title}</h3><p>{event.type} <span>·</span> {event.place}</p></div><span className="pc-event-status">ILLUSTRATIVE PROGRAMME</span><ArrowUpRight className="pc-event-arrow" size={20}/></article>)}</div>
+        <p className="pc-disclaimer">The programme above is illustrative only. Dates, venues and availability are not confirmed; no reservations are being accepted.</p>
+      </section>
+
       <section className="pc-membership pc-section" id="membership">
         <div className="pc-section-heading"><div><span className="pc-eyebrow">THE PRIVEE MEMBERSHIP</span><h2>More life. <em>Better shared.</em></h2></div><p>A thoughtful social circle, distinctive experiences and invitations worth looking forward to.</p></div>
         <div className="pc-membership-single">
@@ -185,17 +201,6 @@ export default function App() {
             <button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Register interest <ArrowRight size={16}/></button>
           </div>
         </div>
-      </section>
-
-      <section className="pc-experiences pc-section" id="experiences">
-        <div className="pc-section-heading"><div><span className="pc-eyebrow">SIX SIGNATURE EXPERIENCE COLLECTIONS</span><h2>Find your kind of <em>extraordinary.</em></h2></div><p>From club sports and gourmet socials to dance, cinema and countryside escapes, every experience is thoughtfully selected to be enjoyed together.</p></div>
-        <div className="pc-experience-grid">{experiences.map((item, i) => <article className={`pc-experience-card ${activeExperience === i ? "is-open" : ""}`} key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span><div className="pc-experience-reveal"><span className="pc-eyebrow">A CLOSER LOOK</span><p>{item.detail}</p><span className="pc-reveal-signoff">THOUGHTFULLY CURATED FOR MEMBERS</span></div></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><button type="button" className="pc-experience-toggle" aria-expanded={activeExperience === i} onClick={() => setActiveExperience(activeExperience === i ? -1 : i)}>{activeExperience === i ? "Close details" : "Discover more"} <ArrowUpRight size={17}/></button></div></article>)}</div>
-      </section>
-
-      <section className="pc-events pc-section" id="calendar">
-        <div className="pc-section-heading"><div><span className="pc-eyebrow">A PREVIEW OF THE PROGRAMME</span><h2>Something to look <em>forward to.</em></h2></div><p>A preview of the kinds of intimate gatherings and shared discoveries we hope to curate. Confirmed events will be published for members when arrangements are in place.</p></div>
-        <div className="pc-event-list">{sampleEvents.map((event, i) => <article className="pc-event-row" key={event.title}><div className="pc-event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="pc-event-detail"><h3>{event.title}</h3><p>{event.type} <span>·</span> {event.place}</p></div><span className="pc-event-status">ILLUSTRATIVE PROGRAMME</span><ArrowUpRight className="pc-event-arrow" size={20}/></article>)}</div>
-        <p className="pc-disclaimer">The programme above is illustrative only. Dates, venues and availability are not confirmed; no reservations are being accepted.</p>
       </section>
 
       <section className="pc-corporate pc-section" id="corporate">
@@ -226,10 +231,17 @@ export default function App() {
         <div className="pc-companion-icon"><Heart size={27}/></div><div className="pc-companion-copy"><span className="pc-eyebrow">A COMMUNITY THAT CARES</span><h2>Sometimes, the best plan<br/><em>is simply good company.</em></h2><p>We are exploring a voluntary Companion Programme — connecting members who would enjoy sharing conversation, a walk, a cup of tea or a day together. Always by mutual choice, with thoughtful safeguards and clear boundaries.</p><span className="pc-coming-soon">A FUTURE COMMUNITY INITIATIVE · NOT YET OPEN</span></div><div className="pc-companion-aside"><Users size={22}/><p>Friendship, freely given.<br/>Connection, thoughtfully made.</p></div>
       </section>
 
-      <section className="pc-values pc-section">
-        <div className="pc-values-heading"><span className="pc-eyebrow">THE DETAILS MATTER</span><h2>Good experiences.<br/><em>Good people. Good sense.</em></h2></div>
-        <div className="pc-value-grid"><div><ShieldCheck/><h3>Thoughtful by design</h3><p>Clear expectations, respect for privacy and a considered approach to member wellbeing.</p></div><div><Star/><h3>Quality over quantity</h3><p>Smaller, well-considered experiences rather than an endless list of events.</p></div><div><Heart/><h3>Connection, naturally</h3><p>Come as you are. Join in as much or as little as feels right to you.</p></div></div>
-      </section>
+
+
+
+
+
+
+
+
+
+
+
 
       <section className="pc-faq pc-section" id="faq"><div><span className="pc-eyebrow">A FEW GOOD QUESTIONS</span><h2>Before we <em>meet.</em></h2><p className="pc-muted">A little more about how the club is taking shape.</p></div><div className="pc-faq-list">{faqs.map(([q, a], i) => <div className="pc-faq-item" key={q}><button onClick={() => setFaqOpen(faqOpen === i ? -1 : i)}><span>{q}</span><ChevronDown className={faqOpen === i ? "rotated" : ""}/></button>{faqOpen === i && <p>{a}</p>}</div>)}</div></section>
 
