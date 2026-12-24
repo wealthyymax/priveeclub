@@ -124,7 +124,7 @@ export default function App() {
   const [joinMembership, setJoinMembership] = useState("Individual");
   const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
-  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["For Employers", "#corporate"], ["Companionship", "#companionship"]];
+  const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["For Corporates", "#corporate"], ["Companionship", "#companionship"]];
   const faqs = [
     ["Who is PriveeClub for?", "PriveeClub is being created for independent, curious adults aged 50+ who enjoy good company, thoughtful experiences and discovering new interests."],
     ["Can I join on my own?", "Absolutely. Individual membership is designed to make it easy to arrive solo and feel part of the group. Couple membership is also planned."],
@@ -138,7 +138,7 @@ export default function App() {
     <header className="pc-header">
       <div className="pc-header-inner"><Brand/>
         <nav className={menuOpen ? "pc-nav open" : "pc-nav"}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a></nav>
-        <div className="pc-header-actions"><button className="pc-text-link" onClick={() => setBookingOpen(true)}>Member access <ArrowUpRight size={14}/></button><button className="pc-button pc-button-dark pc-header-cta" onClick={() => setJoinOpen(true)}>Enquire about membership <ArrowRight size={15}/></button></div>
+        <div className="pc-header-actions"><button className="pc-text-link" onClick={() => setBookingOpen(true)}>Member access <ArrowUpRight size={14}/></button><button className="pc-button pc-button-dark pc-header-cta" onClick={() => setJoinOpen(true)}>Join Privee Club <ArrowRight size={15}/></button></div>
         <button className="pc-menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
       </div>
     </header>
@@ -214,7 +214,7 @@ export default function App() {
       <section className="pc-final-cta"><span className="pc-eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>Make room for <em>more.</em></h2><p>More experiences. More connections. More life in every day.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Start a membership conversation <ArrowRight size={17}/></button></section>
     </main>
 
-    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#corporate">For Employers</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
+    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#corporate">For Corporates</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
     {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
