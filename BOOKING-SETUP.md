@@ -1,5 +1,5 @@
 # PriveeClub bookings – Cloudflare setup
-This booking service uses Cloudflare Workers + D1, Resend email OTP, and Razorpay Checkout.
+This service uses Cloudflare Workers + D1, Brevo transactional email, and Razorpay Checkout. The same Brevo sender is used for member OTP codes and website enquiries.
 
 ## Cloudflare D1
 1. In Cloudflare Dashboard open Workers & Pages → D1 SQL Database → Create database.
@@ -22,12 +22,16 @@ The Worker entry point is `src/worker.js`. Add the D1 binding and asset binding 
 
 ## Worker secrets / variables
 Set these in Worker → Settings → Variables and Secrets:
-- Secret `RESEND_API_KEY`
-- Variable `EMAIL_FROM` (a sender verified in Resend, e.g. PriveeClub <bookings@your-verified-domain>)
+- Secret `BREVO_API_KEY`
+- Variable `EMAIL_FROM` (the exact sender address verified in Brevo)
+- Optional variable `EMAIL_FROM_NAME` = `PriveeClub`
 - Secret `OTP_PEPPER` (a long random value)
 - Secret `RAZORPAY_KEY_SECRET`
 - Variable `RAZORPAY_KEY_ID` (test key first; switch to live only after end-to-end testing)
 - Variable `APP_ORIGIN` = https://priveeclub.wealthyymax.workers.dev
+
+## Membership enquiry form
+Run `migrations/0002_contact_enquiries.sql` against `priveeclub-db` in the Cloudflare D1 SQL console. The Join Privee Club popup then sends Individual, Couple and Corporate enquiries through the Worker to `priveeclub@zohomail.in`, with the visitor's email set as reply-to. Enquiries are also recorded in D1 with delivery status. The form requires `BREVO_API_KEY` and a Brevo-verified `EMAIL_FROM` sender.
 
 ## Member and event records
 Only approved members can sign in. Add each approved member with:
