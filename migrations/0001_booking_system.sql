@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS events (
 );
 CREATE INDEX IF NOT EXISTS idx_events_status_date ON events(status,event_date);
 CREATE VIEW IF NOT EXISTS event_public AS
-SELECT id,title,description,event_date,venue,city,member_price_paise,guest_price_paise,capacity,seats_left
+SELECT id,title,description,event_date,venue,city,member_price_paise,guest_price_paise,capacity,seats_left,status
 FROM events;
 CREATE TABLE IF NOT EXISTS bookings (
   id TEXT PRIMARY KEY,
