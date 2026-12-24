@@ -101,7 +101,8 @@ function BookingModal({ onClose }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [joinOpen, setJoinOpen] = useState(false);\n  const [bookingOpen, setBookingOpen] = useState(false);
+  const [joinOpen, setJoinOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const [faqOpen, setFaqOpen] = useState(0);
   const nav = [["The Club", "#club"], ["Experiences", "#experiences"], ["Events", "#calendar"], ["Membership", "#membership"], ["Companionship", "#companionship"]];
   const faqs = [
