@@ -131,7 +131,7 @@ export default function App() {
           <div className="pc-hero-buttons"><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Discover membership <ArrowRight size={17}/></button><a className="pc-button pc-button-outline" href="#experiences">Explore the experience</a></div>
           <div className="pc-hero-foot"><span><ShieldCheck size={16}/> Thoughtfully curated</span><span><Users size={16}/> Connection without compromise</span></div>
         </div>
-        <div className="pc-hero-caption"><span>01 / THE PRIVEE WAY</span><span>CONNECTION IS THE NEW LUXURY</span></div>
+        
       </section>
 
       <section className="pc-intro pc-section" id="club">
@@ -169,7 +169,7 @@ export default function App() {
       <section className="pc-final-cta"><span className="pc-eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>Make room for <em>more.</em></h2><p>More experiences. More connections. More life in every day.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Start a membership conversation <ArrowRight size={17}/></button></section>
     </main>
 
-    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in"><Mail size={14}/> priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
+    <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
     {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
