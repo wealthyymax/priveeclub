@@ -100,3 +100,37 @@
  .pc-corporate-bottom{grid-column:1;align-items:flex-start;flex-direction:column}
  .pc-corporate-bottom .pc-button{width:100%;justify-content:center}
 }
+
+
+/* Refined champagne navigation and restrained animated brand mark */
+.pc-header{background:#fbf8f0;border-bottom-color:#eee5d3}
+.pc-nav{gap:clamp(10px,1.35vw,20px);white-space:nowrap;flex-shrink:1;background:#f5f0e4;border:1px solid #eee5d4;padding:11px 15px;border-radius:3px;color:#665a43}
+.pc-nav a{transition:color .2s ease}
+.pc-nav a:hover{color:#987742}
+.pc-header-inner{gap:16px}
+.pc-brand{gap:9px}
+.pc-brand-mark{background:linear-gradient(145deg,#fffdf8,#f2e8d1);box-shadow:0 2px 9px #a98b4a12;animation:pc-mark-float 4.5s ease-in-out infinite,pc-mark-glow 4.5s ease-in-out infinite;transform-origin:center}
+.pc-brand-mark svg{filter:drop-shadow(0 1px 1px #a9894c30)}
+.pc-brand-copy strong{letter-spacing:.13em}
+.pc-header-cta{background:#b99a60;color:#fff;border-color:#b99a60;white-space:nowrap}
+.pc-header-cta:hover{background:#a7884e}
+@keyframes pc-mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes pc-mark-glow{0%,100%{box-shadow:0 2px 9px #a98b4a12}50%{box-shadow:0 3px 15px #a98b4a35}}
+@media(max-width:1180px) and (min-width:761px){
+ .pc-header-inner{gap:10px;padding-left:3%;padding-right:3%}
+ .pc-brand-mark{width:37px;height:37px}
+ .pc-brand-copy strong{font-size:16px}
+ .pc-brand-copy small{font-size:6px}
+ .pc-nav{gap:9px;padding:10px 11px;font-size:10px}
+ .pc-nav a{font-size:10px}
+ .pc-header-actions{gap:7px}
+ .pc-header-cta{padding:11px 12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pc-brand-mark{animation:none}
+ .pc-nav a{transition:none}
+}
+@media(max-width:760px){
+ .pc-nav{white-space:normal;background:#f5f0e4}
+ .pc-header-cta{background:#b99a60;color:#fff}
+}
