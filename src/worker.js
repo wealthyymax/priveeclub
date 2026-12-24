@@ -7,7 +7,7 @@ const cookie = (name,value,maxAge) => `${name}=${value}; Path=/; HttpOnly; Secur
 const clearCookie = () => cookie("pc_session","",0);
 const getEmail = req => (req.headers.get("content-type")||"").includes("application/json");
 async function body(req){try{return await req.json()}catch{return {}}}
-function originOk(req,env){const origin=req.headers.get("origin");return !origin || origin===env.APP_ORIGIN;}
+function originOk(req,env){const origin=req.headers.get("origin");return !origin || origin===(env.APP_ORIGIN||new URL(req.url).origin);}
 async function memberFor(req,env){
  const raw=(req.headers.get("cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("pc_session="))?.slice(11);
  if(!raw)return null;
