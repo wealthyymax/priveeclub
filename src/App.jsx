@@ -99,11 +99,6 @@ export default function App() {
         <div className="pc-experience-grid">{experiences.map((item, i) => <article className="pc-experience-card" key={item.title}><div className="pc-experience-image"><img src={item.image} alt={item.title} loading="lazy"/><span className="pc-image-number">0{i + 1}</span></div><div className="pc-experience-copy"><span className="pc-eyebrow">{item.tag}</span><h3>{item.title}</h3><p>{item.copy}</p><a href="#membership" aria-label={`Learn about ${item.title}`}><ArrowUpRight size={19}/></a></div></article>)}</div>
       </section>
 
-      <section className="pc-manifesto">
-        <div className="pc-manifesto-image" style={{ backgroundImage: `url("${photos.friends}")` }}/>
-        <div className="pc-manifesto-copy"><span className="pc-eyebrow">THE PRIVEE MINDSET</span><h2>Your age is a number.<br/><em>Your curiosity is timeless.</em></h2><p>New friendships. Fresh perspectives. A reason to look forward to the weekend. We believe the next chapter can be the most interesting one yet.</p><button className="pc-button pc-button-light" onClick={() => setJoinOpen(true)}>Find your people <ArrowRight size={16}/></button></div>
-      </section>
-
       <section className="pc-events pc-section" id="calendar">
         <div className="pc-section-heading"><div><span className="pc-eyebrow">A TASTE OF WHAT'S POSSIBLE</span><h2>Make a date with <em>something new.</em></h2></div><p>A glimpse of the intimate gatherings and shared discoveries we aspire to bring to the club.</p></div>
         <div className="pc-event-list">{sampleEvents.map((event, i) => <article className="pc-event-row" key={event.title}><div className="pc-event-date"><strong>{event.day}</strong><span>{event.month}</span></div><div className="pc-event-detail"><h3>{event.title}</h3><p>{event.type} <span>·</span> {event.place}</p></div><span className="pc-event-status">ILLUSTRATIVE PROGRAMME</span><ArrowUpRight className="pc-event-arrow" size={20}/></article>)}</div>
