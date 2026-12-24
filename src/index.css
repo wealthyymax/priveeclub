@@ -201,3 +201,15 @@
 @media(min-width:1181px){.pc-nav,.pc-nav a{font-size:13px}}
 @media(max-width:1180px) and (min-width:761px){.pc-nav,.pc-nav a{font-size:10px}}
 @media(max-width:760px){.pc-nav a{font-size:14px}}
+
+
+/* Tablet navigation: use a compact hamburger menu instead of squeezing desktop links */
+@media(max-width:1100px) and (min-width:761px){
+  .pc-header{position:sticky}
+  .pc-header-inner{position:relative;gap:12px;padding-left:3%;padding-right:3%}
+  .pc-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:60;background:#f7f3e9!important;border-top:1px solid #e8dec9!important;border-bottom:1px solid #e8dec9;padding:18px 26px 22px!important;box-shadow:0 12px 20px #0000000d!important;flex-direction:column;align-items:flex-start;gap:14px;white-space:normal}
+  .pc-nav.open{display:flex}
+  .pc-nav a{font-size:14px;padding:3px 0}
+  .pc-menu-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:4px;color:#665b46;border:1px solid #cbb98f;border-radius:3px;background:transparent}
+  .pc-menu-toggle svg{width:22px;height:22px}
+}
