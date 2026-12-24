@@ -19,6 +19,14 @@ async function sendOtp(email,code,env){
  const res=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"authorization":`Bearer ${env.RESEND_API_KEY}`,"content-type":"application/json"},body:JSON.stringify({from:env.EMAIL_FROM,to:[email],subject:"Your PriveeClub sign-in code",html:`<div style="font-family:Arial,sans-serif;color:#252720;max-width:520px;margin:auto;padding:28px"><p style="letter-spacing:3px;color:#a1844f">PRIVEE CLUB</p><h2>Your sign-in code</h2><p>Use this one-time code to access member bookings:</p><p style="font-size:32px;letter-spacing:8px;font-weight:bold">${code}</p><p>This code expires in 10 minutes. If you did not request it, you can ignore this email.</p></div>`})});
  if(!res.ok) throw new Error("Email delivery failed");
 }
+async function releaseExpiredPending(env){
+ const cutoff=Date.now()-15*60*1000;
+ const old=await env.DB.prepare("SELECT id,event_id,seats FROM bookings WHERE status='pending' AND created_at<?").bind(cutoff).all();
+ for(const b of (old.results||[])){
+  await env.DB.prepare("UPDATE bookings SET status='cancelled' WHERE id=? AND status='pending'").bind(b.id).run();
+  await env.DB.prepare("UPDATE events SET seats_left=MIN(capacity,seats_left+?) WHERE id=?").bind(b.seats,b.event_id).run();
+ }
+}
 async function handle(req,env){
  const url=new URL(req.url), path=url.pathname;
  if(path.startsWith("/api/") && req.method==="OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":env.APP_ORIGIN||url.origin,"access-control-allow-credentials":"true","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type"}});
@@ -63,11 +71,11 @@ async function handle(req,env){
   if(path==="/api/bookings/create" && req.method==="POST"){
    const member=await memberFor(req,env);if(!member)return json({error:"Please sign in with your member email first."},401);
    if(!env.RAZORPAY_KEY_ID||!env.RAZORPAY_KEY_SECRET)return json({error:"Online payment is not configured yet."},503);
-   const data=await body(req),eventId=String(data.event_id||""),seats=Math.max(1,Math.min(4,Number(data.seats)||1));
+   await releaseExpiredPending(env);\n   const data=await body(req),eventId=String(data.event_id||""),seats=Math.max(1,Math.min(4,Number(data.seats)||1));
    const event=await env.DB.prepare("SELECT id,title,member_price_paise,capacity,seats_left,status FROM events WHERE id=? AND status='published'").bind(eventId).first();
    if(!event)return json({error:"This event is not open for booking."},404);
    if(event.seats_left<seats)return json({error:"Not enough seats are available."},409);
-   const amount=event.member_price_paise*seats,bookingId=crypto.randomUUID();
+   const amount=event.member_price_paise*seats,bookingId=crypto.randomUUID();\n   if(amount<=0)return json({error:"This event is not configured for online payment."},400);
    const reserve=await env.DB.prepare("UPDATE events SET seats_left=seats_left-? WHERE id=? AND status='published' AND seats_left>=?").bind(seats,eventId,seats).run();
    if(!reserve.meta?.changes)return json({error:"Those seats are no longer available. Please refresh and try again."},409);
    try{
@@ -90,7 +98,7 @@ async function handle(req,env){
    const auth=btoa(env.RAZORPAY_KEY_ID+":"+env.RAZORPAY_KEY_SECRET);
    const payRes=await fetch("https://api.razorpay.com/v1/payments/"+encodeURIComponent(razorpay_payment_id),{headers:{"authorization":"Basic "+auth}});
    const payment=await payRes.json();
-   if(!payRes.ok||payment.order_id!==razorpay_order_id||payment.amount!==booking.amount_paise||payment.currency!=="INR"||!["captured","authorized"].includes(payment.status))return json({error:"Payment has not been confirmed by the payment provider yet."},409);
+   if(!payRes.ok||payment.order_id!==razorpay_order_id||payment.amount!==booking.amount_paise||payment.currency!=="INR"||payment.status!=="captured")return json({error:"Payment has not been confirmed by the payment provider yet."},409);
    await env.DB.prepare("UPDATE bookings SET status='confirmed',razorpay_payment_id=?,paid_at=? WHERE id=? AND status='pending'").bind(razorpay_payment_id,Date.now(),booking_id).run();
    return json({confirmed:true,booking_id});
   }
