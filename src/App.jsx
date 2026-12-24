@@ -41,42 +41,41 @@ function Brand({ inverse = false }) {
 function JoinModal({ onClose, defaultMembership = "Individual" }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", city: "Hyderabad", membership: defaultMembership, note: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = async e => {
+    e.preventDefault();
+    setBusy(true); setError("");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify(form)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "We could not send your enquiry. Please try again.");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err.message || "We could not send your enquiry. Please try again.");
+    } finally { setBusy(false); }
+  };
   return <div className="pc-modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div className="pc-modal" role="dialog" aria-modal="true" aria-labelledby="join-title">
       <button className="pc-modal-close" onClick={onClose} aria-label="Close"><X size={20}/></button>
       {!submitted ? <>
         <span className="pc-eyebrow">YOUR NEXT CHAPTER</span>
         <h2 id="join-title">Begin a conversation.</h2>
-        <p className="pc-muted">Share a few details and our membership team can help you learn more about PriveeClub.</p>
-        <form className="pc-form" onSubmit={e => {
-          e.preventDefault();
-          if (form.membership === "Corporate") {
-            const subject = "Corporate PriveeClub Enquiry";
-            const body = [
-              "Hello PriveeClub team,",
-              "",
-              "I would like to discuss a corporate partnership.",
-              "",
-              `Name: ${form.name}`,
-              `Email: ${form.email}`,
-              `Phone: ${form.phone || "Not provided"}`,
-              `City: ${form.city}`,
-              `Enquiry: ${form.note || "Please contact me to discuss sponsored PriveeClub access for employees aged 50+ and/or employees' parents aged 50+."}`
-            ].join("\\n");
-            window.location.href = `mailto:priveeclub@zohomail.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            return;
-          }
-          setSubmitted(true);
-        }}>
-          <label>Full name<input name="name" required value={form.name} onChange={update} placeholder="Your name"/></label>
-          <div className="pc-form-row"><label>Email address<input name="email" type="email" required value={form.email} onChange={update} placeholder="you@example.com"/></label><label>Phone number<input name="phone" type="tel" value={form.phone} onChange={update} placeholder="+91"/></label></div>
+        <p className="pc-muted">Share a few details and our membership team will receive your enquiry.</p>
+        <form className="pc-form" onSubmit={submit}>
+          <label>Full name<input name="name" required maxLength="100" value={form.name} onChange={update} placeholder="Your name"/></label>
+          <div className="pc-form-row"><label>Email address<input name="email" type="email" required maxLength="254" value={form.email} onChange={update} placeholder="you@example.com"/></label><label>Phone number<input name="phone" type="tel" maxLength="30" value={form.phone} onChange={update} placeholder="+91"/></label></div>
           <div className="pc-form-row"><label>City<select name="city" value={form.city} onChange={update}><option>Hyderabad</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Chennai</option></select></label><label>Membership<select name="membership" value={form.membership} onChange={update}><option>Individual</option><option>Couple</option><option>Corporate</option></select></label></div>
-          <label>What would you most enjoy? <span className="pc-optional">(optional)</span><textarea name="note" value={form.note} onChange={update} rows="3" placeholder="Dining, culture, travel, meeting new people…"/></label>
-          <button className="pc-button pc-button-gold pc-button-full" type="submit">{form.membership === "Corporate" ? "Discuss a corporate partnership" : "Continue"} <ArrowRight size={17}/></button>
-          <p className="pc-form-note">{form.membership === "Corporate" ? "Your email app will open with your corporate enquiry addressed to PriveeClub." : "This preview form is not yet connected to membership application processing. No information is transmitted or stored."}</p>
+          <label>What would you most enjoy? <span className="pc-optional">(optional)</span><textarea name="note" maxLength="2000" value={form.note} onChange={update} rows="3" placeholder="Dining, culture, travel, meeting new people…"/></label>
+          {error && <p className="pc-booking-message" role="alert">{error}</p>}
+          <button className="pc-button pc-button-gold pc-button-full" type="submit" disabled={busy}>{busy ? "Sending enquiry…" : form.membership === "Corporate" ? "Discuss a corporate partnership" : "Send enquiry"} <ArrowRight size={17}/></button>
+          <p className="pc-form-note">Your enquiry will be sent securely to priveeclub@zohomail.in. We will use your details to respond to your request.</p>
         </form>
-      </> : <div className="pc-success"><CheckCircle2 size={42}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your details have been entered in this preview. Secure membership enquiries will be enabled when the application service is connected.</p><button className="pc-button pc-button-dark" onClick={onClose}>Close</button></div>}
+      </> : <div className="pc-success"><CheckCircle2 size={42}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry has been sent to the PriveeClub membership team. We look forward to speaking with you.</p><button className="pc-button pc-button-dark" onClick={onClose}>Close</button></div>}
     </div>
   </div>;
 }
@@ -249,6 +248,6 @@ export default function App() {
     </main>
 
     <footer className="pc-footer"><div className="pc-footer-main"><div><Brand inverse/><p className="pc-footer-tagline">Curated experiences. Meaningful connections. Exceptional living.</p></div><div className="pc-footer-links"><div><span>EXPLORE</span><a href="#club">The Club</a><a href="#experiences">Experiences</a><a href="#calendar">Events</a><a href="#membership">Membership</a><a href="#corporate">For Corporates</a><a href="#companionship">Companionship</a></div><div><span>CONNECT</span><button onClick={() => setJoinOpen(true)}>Membership enquiries</button><a href="mailto:priveeclub@zohomail.in">priveeclub@zohomail.in</a><a href="#faq">Frequently asked questions</a></div></div></div><div className="pc-footer-bottom"><span>© {new Date().getFullYear()} PriveeClub. All rights reserved.</span><span>A LIFE WELL LIVED. BETTER SHARED.</span></div></footer>
-    {joinOpen && <JoinModal onClose={() => setJoinOpen(false)}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
+    {joinOpen && <JoinModal onClose={() => setJoinOpen(false)} defaultMembership={joinMembership}/>}{bookingOpen && <BookingModal onClose={() => setBookingOpen(false)}/>}
   </div>;
 }
