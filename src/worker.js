@@ -144,15 +144,20 @@ async function createBooking(request, env, member) {
   }
   const order = await orderResponse.json();
   const now = Date.now();
-  const results = await env.DB.batch([
-    env.DB.prepare("UPDATE events SET seats_left=seats_left-? WHERE id=? AND status='published' AND seats_left>=?")
-      .bind(seats, eventId, seats),
-    env.DB.prepare("INSERT INTO bookings(id,event_id,email,seats,amount_paise,status,razorpay_order_id,created_at) VALUES(?,?,?,?,?,'pending',?,?)")
-      .bind(bookingId, eventId, member.email, seats, amount, order.id, now),
-  ]);
-  if (!(results?.[0]?.meta?.changes > 0)) {
-    await fetch(\`https://api.razorpay.com/v1/orders/\${order.id}\`, { method: "GET", headers: { authorization: razorpayAuth(env) } });
+  const reservation = await env.DB.prepare(
+    "UPDATE events SET seats_left=seats_left-? WHERE id=? AND status='published' AND seats_left>=?"
+  ).bind(seats, eventId, seats).run();
+  if (!(reservation?.meta?.changes > 0)) {
     return json({ error: "Those places have just been taken. Please refresh the events list." }, 409);
+  }
+  try {
+    await env.DB.prepare(
+      "INSERT INTO bookings(id,event_id,email,seats,amount_paise,status,razorpay_order_id,created_at) VALUES(?,?,?,?,?,'pending',?,?)"
+    ).bind(bookingId, eventId, member.email, seats, amount, order.id, now).run();
+  } catch (error) {
+    await env.DB.prepare("UPDATE events SET seats_left=MIN(capacity,seats_left+?) WHERE id=?")
+      .bind(seats, eventId).run();
+    throw error;
   }
   return json({
     booking_id: bookingId, order_id: order.id, amount, currency: "INR",
