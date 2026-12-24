@@ -64,3 +64,15 @@
   #club.pc-section,#experiences.pc-section,#membership.pc-section,#faq.pc-section{padding-top:28px}
   #companionship.pc-companionship{padding-top:30px}
 }
+
+
+/* Compact Events section so its heading and complete programme are visible after menu navigation */
+.pc-events.pc-section{padding-top:30px;padding-bottom:38px}
+.pc-events .pc-section-heading{margin-bottom:24px}
+.pc-events .pc-event-row{padding-top:16px;padding-bottom:16px}
+@media(max-width:760px){
+  .pc-events.pc-section{padding-top:24px;padding-bottom:30px}
+  .pc-events .pc-section-heading{margin-bottom:18px}
+  .pc-events .pc-section-heading>p{margin-top:10px}
+  .pc-events .pc-event-row{padding-top:13px;padding-bottom:13px}
+}
