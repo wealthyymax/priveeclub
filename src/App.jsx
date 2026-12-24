@@ -81,7 +81,6 @@ export default function App() {
       <section className="pc-hero" id="home">
         <div className="pc-hero-image" style={{ backgroundImage: `linear-gradient(90deg, rgba(20,22,20,.76) 0%, rgba(20,22,20,.48) 47%, rgba(20,22,20,.08) 100%), url("${photos.hero}")` }}/>
         <div className="pc-hero-content">
-          <span className="pc-hero-kicker"><span/> A PRIVATE SOCIAL CLUB FOR THE 50+</span>
           <h1>A life well lived.<br/><em>Better shared.</em></h1>
           <p>More to discover. More people to meet. More moments worth making. Welcome to a new kind of social club for your next chapter.</p>
           <div className="pc-hero-buttons"><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Discover membership <ArrowRight size={17}/></button><a className="pc-button pc-button-outline" href="#experiences">Explore the experience</a></div>
