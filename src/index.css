@@ -288,3 +288,24 @@
  .pc-founding{grid-template-columns:1fr;gap:28px;margin-top:46px;padding:34px 25px}
  .pc-founding-aside{border-left:0;border-top:1px solid #716b58;padding:25px 0 0}
 }
+
+
+/* Compact, concise membership presentation */
+.pc-membership-grid{margin-top:28px}
+.pc-membership-grid article{min-height:150px;padding:22px 20px}
+.pc-membership-number{margin-bottom:16px}
+.pc-membership-grid h3{font-size:18px;margin-bottom:8px}
+.pc-membership-grid p{font-size:11px;line-height:1.65}
+.pc-founding-compact{margin-top:38px;padding:30px 4%;grid-template-columns:1.2fr .8fr;gap:5%}
+.pc-founding-compact h2{font-size:clamp(27px,3.2vw,39px);margin:9px 0}
+.pc-founding-compact>div:first-child p{font-size:12px;line-height:1.7;margin-bottom:0}
+.pc-founding-compact .pc-founding-aside{padding-left:24px}
+.pc-founding-compact .pc-founding-aside p{margin:7px 0 13px;font-size:11px}
+.pc-founding-compact .pc-founding-mark{display:none}
+@media(max-width:760px){
+ .pc-membership-grid{margin-top:22px}
+ .pc-membership-grid article{padding:18px 18px}
+ .pc-membership-number{margin-bottom:9px}
+ .pc-founding-compact{margin-top:26px;padding:25px 20px;gap:18px}
+ .pc-founding-compact .pc-founding-aside{padding:18px 0 0}
+}
