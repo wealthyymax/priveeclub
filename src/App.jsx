@@ -170,16 +170,20 @@ export default function App() {
       </section>
 
       <section className="pc-membership pc-section" id="membership">
-        <div className="pc-section-heading"><div><span className="pc-eyebrow">THE PRIVEE MEMBERSHIP</span><h2>More life.<br/><em>Better shared.</em></h2></div><p>A thoughtful social circle, distinctive experiences and invitations worth looking forward to.</p></div>
-        <div className="pc-membership-grid">
-          <article><span className="pc-membership-number">01</span><h3>Good Company</h3><p>Meet people who share your interests.</p></article>
-          <article><span className="pc-membership-number">02</span><h3>Curated Experiences</h3><p>Enjoy our six signature experience collections.</p></article>
-          <article><span className="pc-membership-number">03</span><h3>Special Invitations</h3><p>Discover intimate gatherings and select events.</p></article>
-          <article><span className="pc-membership-number">04</span><h3>Come Together</h3><p>Join individually, as a couple or with a guest where offered.</p></article>
-        </div>
-        <div className="pc-founding pc-founding-compact">
-          <div><span className="pc-eyebrow">HYDERABAD · FOUNDING MEMBERS</span><h2>Be part of <em>the beginning.</em></h2><p>Help shape PriveeClub's first chapter and receive founding member recognition.</p></div>
-          <div className="pc-founding-aside"><strong>The Founding Circle</strong><p>Register your interest and hear about membership as it takes shape.</p><button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Register interest <ArrowRight size={16}/></button></div>
+        <div className="pc-section-heading"><div><span className="pc-eyebrow">THE PRIVEE MEMBERSHIP</span><h2>More life. <em>Better shared.</em></h2></div><p>A thoughtful social circle, distinctive experiences and invitations worth looking forward to.</p></div>
+        <div className="pc-membership-single">
+          <div className="pc-membership-benefits">
+            <div><span>01</span><strong>Good Company</strong><p>Meet people who share your interests.</p></div>
+            <div><span>02</span><strong>Curated Experiences</strong><p>Enjoy six signature experience collections.</p></div>
+            <div><span>03</span><strong>Special Invitations</strong><p>Discover intimate gatherings and select events.</p></div>
+            <div><span>04</span><strong>Come Together</strong><p>Join individually, as a couple or with a guest where offered.</p></div>
+          </div>
+          <div className="pc-membership-founding">
+            <span className="pc-eyebrow">HYDERABAD · FOUNDING MEMBERS</span>
+            <h3>Be part of <em>the beginning.</em></h3>
+            <p>Help shape PriveeClub's first chapter and receive founding member recognition.</p>
+            <button className="pc-button pc-button-gold" onClick={() => setJoinOpen(true)}>Register interest <ArrowRight size={16}/></button>
+          </div>
         </div>
       </section>
 
