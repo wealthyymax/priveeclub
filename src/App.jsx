@@ -27,7 +27,7 @@ const sampleEvents = [
 function Brand({ inverse = false }) {
   return <a href="#home" className="pc-brand" aria-label="PriveeClub home">
     <span className="pc-brand-mark"><Crown size={19} strokeWidth={1.55}/></span>
-    <span className="pc-brand-copy"><strong className={inverse ? "light" : ""}>PRIVEE CLUB</strong><small>A LIFE WELL LIVED. BETTER SHARED.</small></span>
+    <span className="pc-brand-copy"><strong className={inverse ? "light" : ""}>PRIVEE CLUB</strong><small>PRIVATE SOCIAL CLUB · FOR THE 50+</small></span>
   </a>;
 }
 
